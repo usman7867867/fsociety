@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>USMAN & HAMAD · fsociety</title>
+    <style>
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0a12;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ====== 12 FAST COLOR ORBS ====== */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            animation: orbFloat 8s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 350px;
+            height: 350px;
+            background: #ff006e;
+            top: -80px;
+            left: -80px;
+            animation-delay: 0s;
+            animation-duration: 6s;
+        }
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: #8338ec;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 0.5s;
+            animation-duration: 7s;
+        }
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: #3a86ff;
+            top: 40%;
+            left: 5%;
+            animation-delay: 1s;
+            animation-duration: 5.5s;
+        }
+        .orb-4 {
+            width: 320px;
+            height: 320px;
+            background: #fb5607;
+            bottom: 30%;
+            right: 5%;
+            animation-delay: 1.5s;
+            animation-duration: 6.5s;
+        }
+        .orb-5 {
+            width: 280px;
+            height: 280px;
+            background: #ff006e;
+            top: 10%;
+            right: 15%;
+            animation-delay: 0.8s;
+            animation-duration: 7.2s;
+        }
+        .orb-6 {
+            width: 360px;
+            height: 360px;
+            background: #00f5d4;
+            bottom: 10%;
+            left: 20%;
+            animation-delay: 2s;
+            animation-duration: 5.8s;
+        }
+        .orb-7 {
+            width: 250px;
+            height: 250px;
+            background: #f15bb5;
+            top: 55%;
+            right: 25%;
+            animation-delay: 1.2s;
+            animation-duration: 6.3s;
+        }
+        .orb-8 {
+            width: 300px;
+            height: 300px;
+            background: #fee440;
+            top: 5%;
+            left: 35%;
+            animation-delay: 0.3s;
+            animation-duration: 7.8s;
+        }
+        .orb-9 {
+            width: 280px;
+            height: 280px;
+            background: #00bbf9;
+            bottom: 40%;
+            right: 40%;
+            animation-delay: 1.8s;
+            animation-duration: 5.2s;
+        }
+        .orb-10 {
+            width: 340px;
+            height: 340px;
+            background: #9b5de5;
+            top: 20%;
+            right: 45%;
+            animation-delay: 0.7s;
+            animation-duration: 6.9s;
+        }
+        .orb-11 {
+            width: 260px;
+            height: 260px;
+            background: #ff99c8;
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 2.2s;
+            animation-duration: 5.4s;
+        }
+        .orb-12 {
+            width: 310px;
+            height: 310px;
+            background: #00f5d4;
+            top: 70%;
+            left: 10%;
+            animation-delay: 1.4s;
+            animation-duration: 6.7s;
+        }
+
+        @keyframes orbFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.35;
+            }
+            25% {
+                transform: translate(50px, -40px) scale(1.12);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-30px, 60px) scale(0.9);
+                opacity: 0.3;
+            }
+            75% {
+                transform: translate(70px, 30px) scale(1.08);
+                opacity: 0.45;
+            }
+            100% {
+                transform: translate(-20px, -50px) scale(1.05);
+                opacity: 0.4;
+            }
+        }
+
+        /* ====== MAIN CARD (premium glass) ====== */
+        .command-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(8, 8, 24, 0.78);
+            backdrop-filter: blur(28px) saturate(1.6);
+            border-radius: 3.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            padding: 2.4rem 2.2rem 2rem;
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(35px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ====== FAST COLOR BORDER ====== */
+        .command-container::before {
+            content: '';
+            position: absolute;
+            inset: -2.5px;
+            border-radius: 3.2rem;
+            padding: 2.5px;
+            background: conic-gradient(from 0deg,
+                    #ff006e, #8338ec, #3a86ff, #fb5607,
+                    #00f5d4, #f15bb5, #fee440, #00bbf9,
+                    #9b5de5, #ff99c8, #00f5d4, #ff006e,
+                    #8338ec, #3a86ff, #fb5607, #00f5d4);
+            background-size: 300% 300%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: borderFast 1.2s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes borderFast {
+            0% {
+                background-position: 0% 50%;
+                transform: rotate(0deg);
+            }
+            100% {
+                background-position: 300% 50%;
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ====== BRAND HEADER ====== */
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+        }
+
+        .brand h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            animation: fastColorShift 1.2s linear infinite;
+            background-size: 300% 300%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* ====== 12 FAST COLORS ON TEXT ====== */
+        @keyframes fastColorShift {
+            0% {
+                background-position: 0% 50%;
+                background-image: linear-gradient(135deg, #ff006e, #8338ec, #3a86ff, #fb5607, #00f5d4, #f15bb5, #fee440, #00bbf9, #9b5de5, #ff99c8, #00f5d4, #ff006e);
+            }
+            8.33% {
+                background-position: 8.33% 50%;
+                background-image: linear-gradient(135deg, #8338ec, #3a86ff, #fb5607, #00f5d4, #f15bb5, #fee440, #00bbf9, #9b5de5, #ff99c8, #ff006e, #00f5d4, #8338ec);
+            }
+            16.66% {
+                background-position: 16.66% 50%;
+                background-image: linear-gradient(135deg, #3a86ff, #fb5607, #00f5d4, #f15bb5, #fee440, #00bbf9, #9b5de5, #ff99c8, #ff006e, #8338ec, #00f5d4, #3a86ff);
+            }
+            25% {
+                background-position: 25% 50%;
+                background-image: linear-gradient(135deg, #fb5607, #00f5d4, #f15bb5, #fee440, #00bbf9, #9b5de5, #ff99c8, #ff006e, #8338ec, #3a86ff, #00f5d4, #fb5607);
+            }
+            33.33% {
+                background-position: 33.33% 50%;
+                background-image: linear-gradient(135deg, #00f5d4, #f15bb5, #fee440, #00bbf9, #9b5de5, #ff99c8, #ff006e, #8338ec, #3a86ff, #fb5607, #00f5d4, #00f5d4);
+            }
+            41.66% {
+                background-position: 41.66% 50%;
+                background-image: linear-gradient(135deg, #f15bb5, #fee440, #00bbf9, #9b5de5, #ff99c8, #ff006e, #8338ec, #3a86ff, #fb5607, #00f5d4, #00f5d4, #f15bb5);
+            }
+            50% {
+                background-position: 50% 50%;
+                background-image: linear-gradient(135deg, #fee440, #00bbf9, #9b5de5, #ff99c8, #ff006e, #8338ec, #3a86ff, #fb5607, #00f5d4, #f15bb5, #00f5d4, #fee440);
+            }
+            58.33% {
+                background-position: 58.33% 50%;
+                background-image: linear-gradient(135deg, #00bbf9, #9b5de5, #ff99c8, #ff006e, #8338ec, #3a86ff, #fb5607, #00f5d4, #f15bb5, #fee440, #00f5d4, #00bbf9);
+            }
+            66.66% {
+                background-position: 66.66% 50%;
+                background-image: linear-gradient(135deg, #9b5de5, #ff99c8, #ff006e, #8338ec, #3a86ff, #fb5607, #00f5d4, #f15bb5, #fee440, #00bbf9, #00f5d4, #9b5de5);
+            }
+            75% {
+                background-position: 75% 50%;
+                background-image: linear-gradient(135deg, #ff99c8, #ff006e, #8338ec, #3a86ff, #fb5607, #00f5d4, #f15bb5, #fee440, #00bbf9, #9b5de5, #00f5d4, #ff99c8);
+            }
+            83.33% {
+                background-position: 83.33% 50%;
+                background-image: linear-gradient(135deg, #ff006e, #8338ec, #3a86ff, #fb5607, #00f5d4, #f15bb5, #fee440, #00bbf9, #9b5de5, #ff99c8, #00f5d4, #ff006e);
+            }
+            91.66% {
+                background-position: 91.66% 50%;
+                background-image: linear-gradient(135deg, #8338ec, #3a86ff, #fb5607, #00f5d4, #f15bb5, #fee440, #00bbf9, #9b5de5, #ff99c8, #ff006e, #00f5d4, #8338ec);
+            }
+            100% {
+                background-position: 100% 50%;
+                background-image: linear-gradient(135deg, #3a86ff, #fb5607, #00f5d4, #f15bb5, #fee440, #00bbf9, #9b5de5, #ff99c8, #ff006e, #8338ec, #00f5d4, #3a86ff);
+            }
+        }
+
+        .brand h1 small {
+            font-weight: 300;
+            font-size: 0.8rem;
+            background: none;
+            color: #94a3b8;
+            margin-left: 0.3rem;
+            letter-spacing: 0.5px;
+            animation: none;
+            -webkit-text-fill-color: #94a3b8;
+        }
+
+        .badge-premium {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 0.3rem 1.3rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #94a3b8;
+            border: 0.5px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            animation: badgeGlow 1.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes badgeGlow {
+            0% {
+                border-color: rgba(255, 0, 110, 0.3);
+                box-shadow: 0 0 10px rgba(255, 0, 110, 0.05);
+            }
+            25% {
+                border-color: rgba(131, 56, 236, 0.3);
+            }
+            50% {
+                border-color: rgba(58, 134, 255, 0.3);
+                box-shadow: 0 0 20px rgba(58, 134, 255, 0.08);
+            }
+            75% {
+                border-color: rgba(251, 86, 7, 0.3);
+            }
+            100% {
+                border-color: rgba(0, 245, 212, 0.3);
+                box-shadow: 0 0 10px rgba(0, 245, 212, 0.05);
+            }
+        }
+
+        /* ----- DESCRIPTION ----- */
+        .desc {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 1.4rem;
+            padding: 0.9rem 1.5rem;
+            margin-bottom: 1.8rem;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            border-left: 3px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(4px);
+            line-height: 1.7;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.2);
+            animation: descGlow 1.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes descGlow {
+            0% {
+                border-left-color: #ff006e;
+            }
+            16.66% {
+                border-left-color: #8338ec;
+            }
+            33.33% {
+                border-left-color: #3a86ff;
+            }
+            50% {
+                border-left-color: #fb5607;
+            }
+            66.66% {
+                border-left-color: #00f5d4;
+            }
+            83.33% {
+                border-left-color: #f15bb5;
+            }
+            100% {
+                border-left-color: #fee440;
+            }
+        }
+
+        .desc strong {
+            font-weight: 700;
+            animation: fastColorShift 1.2s linear infinite;
+            background-size: 300% 300%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .desc .highlight {
+            color: #f472b6;
+            font-weight: 500;
+        }
+
+        /* ----- SECTION TITLE ----- */
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin: 1.6rem 0 1rem 0;
+            padding-left: 1rem;
+            border-left: 3px solid;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            animation: sectionBorder 1.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes sectionBorder {
+            0% {
+                border-color: #ff006e;
+            }
+            16.66% {
+                border-color: #8338ec;
+            }
+            33.33% {
+                border-color: #3a86ff;
+            }
+            50% {
+                border-color: #fb5607;
+            }
+            66.66% {
+                border-color: #00f5d4;
+            }
+            83.33% {
+                border-color: #f15bb5;
+            }
+            100% {
+                border-color: #fee440;
+            }
+        }
+
+        .section-title .icon {
+            font-size: 1.3rem;
+        }
+
+        .section-title .sub {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #4b4b66;
+            margin-left: 0.2rem;
+        }
+
+        /* ----- COMMAND LIST ----- */
+        .command-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .command-card {
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 1.2rem;
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(4px);
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .command-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.02), rgba(131, 56, 236, 0.02));
+            pointer-events: none;
+            animation: cardBgShift 1.2s linear infinite alternate;
+        }
+
+        @keyframes cardBgShift {
+            0% {
+                background: linear-gradient(135deg, rgba(255, 0, 110, 0.02), rgba(131, 56, 236, 0.02));
+            }
+            25% {
+                background: linear-gradient(135deg, rgba(131, 56, 236, 0.02), rgba(58, 134, 255, 0.02));
+            }
+            50% {
+                background: linear-gradient(135deg, rgba(58, 134, 255, 0.02), rgba(251, 86, 7, 0.02));
+            }
+            75% {
+                background: linear-gradient(135deg, rgba(251, 86, 7, 0.02), rgba(0, 245, 212, 0.02));
+            }
+            100% {
+                background: linear-gradient(135deg, rgba(0, 245, 212, 0.02), rgba(255, 0, 110, 0.02));
+            }
+        }
+
+        .command-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .command-card:hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff, #fb5607, #00f5d4, #f15bb5, #fee440, #00bbf9);
+            background-size: 200% 100%;
+            animation: lineShift 0.8s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes lineShift {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 200% 0%;
+            }
+        }
+
+        .command-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cmd-number {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.1rem 0.6rem;
+            border-radius: 30px;
+            min-width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+            font-family: monospace;
+            background: rgba(255, 255, 255, 0.03);
+            border: 0.5px solid rgba(255, 255, 255, 0.04);
+            animation: numColor 1.2s linear infinite alternate;
+        }
+
+        @keyframes numColor {
+            0% {
+                color: #ff006e;
+                border-color: rgba(255, 0, 110, 0.2);
+            }
+            16.66% {
+                color: #8338ec;
+                border-color: rgba(131, 56, 236, 0.2);
+            }
+            33.33% {
+                color: #3a86ff;
+                border-color: rgba(58, 134, 255, 0.2);
+            }
+            50% {
+                color: #fb5607;
+                border-color: rgba(251, 86, 7, 0.2);
+            }
+            66.66% {
+                color: #00f5d4;
+                border-color: rgba(0, 245, 212, 0.2);
+            }
+            83.33% {
+                color: #f15bb5;
+                border-color: rgba(241, 91, 181, 0.2);
+            }
+            100% {
+                color: #fee440;
+                border-color: rgba(254, 228, 64, 0.2);
+            }
+        }
+
+        .command-text {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.82rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.45rem 1rem;
+            border-radius: 1rem;
+            color: #e2d5f0;
+            word-break: break-all;
+            flex: 1 1 160px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            letter-spacing: 0.1px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.02);
+        }
+
+        .command-text:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .command-text:active {
+            transform: scale(0.98);
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 0.45rem 1.4rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.74rem;
+            color: #94a3b8;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s;
+            font-family: inherit;
+            backdrop-filter: blur(5px);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .copy-btn i {
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            transform: scale(0.97);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.02);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.94);
+        }
+
+        .copy-btn.copied {
+            border-color: rgba(0, 245, 212, 0.3);
+            background: rgba(0, 245, 212, 0.05);
+            color: #00f5d4;
+        }
+
+        /* ----- COMMAND DESCRIPTION (use) ----- */
+        .cmd-use {
+            font-size: 0.75rem;
+            color: #4b4b66;
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            padding-top: 0.4rem;
+            margin-top: 0.1rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cmd-use .label {
+            font-weight: 600;
+            font-size: 0.6rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0.05rem 0.7rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 0.5px solid rgba(255, 255, 255, 0.02);
+            animation: labelColor 1.2s linear infinite alternate;
+        }
+
+        @keyframes labelColor {
+            0% {
+                color: #ff006e;
+                border-color: rgba(255, 0, 110, 0.1);
+            }
+            20% {
+                color: #8338ec;
+            }
+            40% {
+                color: #3a86ff;
+            }
+            60% {
+                color: #fb5607;
+            }
+            80% {
+                color: #00f5d4;
+            }
+            100% {
+                color: #f15bb5;
+                border-color: rgba(241, 91, 181, 0.1);
+            }
+        }
+
+        .cmd-use .desc-text {
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        /* ----- TOAST ----- */
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(8, 8, 24, 0.95);
+            backdrop-filter: blur(16px);
+            color: #e2d5f0;
+            padding: 0.7rem 2.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            z-index: 200;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease, transform 0.3s ease;
+            font-family: monospace;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 92%;
+            transform: translateX(-50%) translateY(10px);
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ----- WELCOME POPUP (premium) ----- */
+        .overlay-popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        .overlay-popup.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .popup-card {
+            background: linear-gradient(160deg, #0a0a1a, #04040e);
+            max-width: 540px;
+            width: 92%;
+            border-radius: 2.4rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+            padding: 2.2rem 1.8rem 2rem;
+            position: relative;
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .popup-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 2.4rem;
+            padding: 2px;
+            background: conic-gradient(from 0deg,
+                    #ff006e, #8338ec, #3a86ff, #fb5607,
+                    #00f5d4, #f15bb5, #fee440, #00bbf9,
+                    #9b5de5, #ff99c8, #00f5d4, #ff006e);
+            background-size: 300% 300%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: borderFast 1.2s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(25px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .close-cross {
+            position: sticky;
+            top: 0;
+            float: right;
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #4b4b66;
+            cursor: pointer;
+            transition: all 0.25s;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.01);
+            opacity: 0;
+            pointer-events: none;
+            margin-bottom: -36px;
+            z-index: 10;
+            border: 0.5px solid transparent;
+        }
+
+        .close-cross.show-close {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .close-cross:hover {
+            background: rgba(255, 0, 110, 0.08);
+            color: #ff006e;
+            transform: rotate(90deg) scale(1.05);
+            border-color: rgba(255, 0, 110, 0.1);
+        }
+
+        .popup-icon {
+            font-size: 3.2rem;
+            margin-bottom: 0.3rem;
+            margin-top: 0.5rem;
+            display: block;
+            animation: iconPulse 1.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes iconPulse {
+            0% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 0, 110, 0.3));
+            }
+            25% {
+                filter: drop-shadow(0 0 20px rgba(131, 56, 236, 0.3));
+            }
+            50% {
+                transform: scale(1.05);
+                filter: drop-shadow(0 0 30px rgba(58, 134, 255, 0.3));
+            }
+            75% {
+                filter: drop-shadow(0 0 20px rgba(251, 86, 7, 0.3));
+            }
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px rgba(0, 245, 212, 0.3));
+            }
+        }
+
+        .popup-card h2 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            animation: fastColorShift 1.2s linear infinite;
+            background-size: 300% 300%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0.2rem 0 0.6rem;
+        }
+
+        .popup-message {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 1rem 0;
+            text-align: left;
+            padding: 0 0.2rem;
+        }
+
+        .popup-message ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.4rem 0 0.2rem;
+        }
+
+        .popup-message ul li {
+            padding: 0.25rem 0 0.25rem 1.6rem;
+            position: relative;
+            font-size: 0.83rem;
+            color: #6b7280;
+            transition: color 0.3s;
+        }
+
+        .popup-message ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+            animation: liColor 1.2s linear infinite alternate;
+        }
+
+        @keyframes liColor {
+            0% {
+                color: #ff006e;
+            }
+            16.66% {
+                color: #8338ec;
+            }
+            33.33% {
+                color: #3a86ff;
+            }
+            50% {
+                color: #fb5607;
+            }
+            66.66% {
+                color: #00f5d4;
+            }
+            83.33% {
+                color: #f15bb5;
+            }
+            100% {
+                color: #fee440;
+            }
+        }
+
+        .popup-message ul li strong {
+            color: #c4b5d4;
+            font-weight: 600;
+        }
+
+        .popup-message .tool-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 0.6rem;
+            display: inline-block;
+            animation: fastColorShift 1.2s linear infinite;
+            background-size: 300% 300%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .official-badge {
+            background: rgba(255, 255, 255, 0.02);
+            display: inline-block;
+            padding: 0.3rem 1.4rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            color: #4b4b66;
+            margin-top: 0.6rem;
+            border: 0.5px solid rgba(255, 255, 255, 0.02);
+            letter-spacing: 0.5px;
+        }
+
+        /* ----- FOOTER ----- */
+        .footer-note {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #2a2a3a;
+            letter-spacing: 0.3px;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            padding-top: 1.2rem;
+        }
+
+        .footer-note span {
+            animation: fastColorShift 1.2s linear infinite;
+            background-size: 300% 300%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 600;
+        }
+
+        /* ----- SCROLLBAR ----- */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+        }
+        .popup-card::-webkit-scrollbar {
+            width: 3px;
+        }
+        .popup-card::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 650px) {
+            .command-container {
+                padding: 1.2rem 1rem;
+                border-radius: 2rem;
+            }
+            .brand h1 {
+                font-size: 1.4rem;
+            }
+            .brand h1 small {
+                font-size: 0.65rem;
+            }
+            .command-text {
+                font-size: 0.68rem;
+                padding: 0.35rem 0.7rem;
+                flex: 1 1 120px;
+            }
+            .copy-btn {
+                padding: 0.35rem 1rem;
+                font-size: 0.65rem;
+            }
+            .popup-card {
+                padding: 1.5rem 1.2rem;
+            }
+            .cmd-use {
+                font-size: 0.65rem;
+            }
+            .section-title {
+                font-size: 1rem;
+            }
+            .cmd-number {
+                font-size: 0.6rem;
+                min-width: 22px;
+                padding: 0.05rem 0.4rem;
+            }
+            .desc {
+                font-size: 0.8rem;
+                padding: 0.7rem 1rem;
+            }
+            .badge-premium {
+                font-size: 0.6rem;
+                padding: 0.2rem 0.8rem;
+            }
+            .orb {
+                display: none;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .command-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .copy-btn {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====== 12 FAST COLOR ORBS ====== -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+    <div class="orb orb-6"></div>
+    <div class="orb orb-7"></div>
+    <div class="orb orb-8"></div>
+    <div class="orb orb-9"></div>
+    <div class="orb orb-10"></div>
+    <div class="orb orb-11"></div>
+    <div class="orb orb-12"></div>
+
+    <!-- ====== MAIN COMMAND CONTAINER ====== -->
+    <div class="command-container">
+        <div class="brand">
+            <h1>USMAN &amp; HAMAD <small>✦ dev toolkit</small></h1>
+            <div class="badge-premium">🤖 FSOCIETY · official</div>
+        </div>
+
+        <div class="desc">
+            <strong>USMAN &amp; HAMAD DEVELOPER</strong> — official fsociety setup commands.<br />
+            Each step is numbered with a clear description. <span class="highlight">Click any command</span> to copy it instantly.
+        </div>
+
+        <!-- ====== FSOCIETY SECTION ====== -->
+        <div class="section-title">
+            <span class="icon">🤖</span> fsociety <span class="sub">— installation</span>
+        </div>
+
+        <div class="command-list">
+            <!-- 1 -->
+            <div class="command-card">
+                <div class="command-row">
+                    <span class="cmd-number">1</span>
+                    <div class="command-text" data-cmd="pkg update && pkg upgrade -y">pkg update &amp;&amp; pkg upgrade -y</div>
+                    <button class="copy-btn" data-cmd="pkg update && pkg upgrade -y"><i>📋</i> COPY</button>
+                </div>
+                <div class="cmd-use">
+                    <span class="label">use</span>
+                    <span class="desc-text">Updates package lists &amp; upgrades all installed packages (auto-confirm).</span>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="command-card">
+                <div class="command-row">
+                    <span class="cmd-number">2</span>
+                    <div class="command-text" data-cmd="pkg install git python2 -y">pkg install git python2 -y</div>
+                    <button class="copy-btn" data-cmd="pkg install git python2 -y"><i>📋</i> COPY</button>
+                </div>
+                <div class="cmd-use">
+                    <span class="label">use</span>
+                    <span class="desc-text">Installs Git and Python2 (core dependencies for fsociety).</span>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="command-card">
+                <div class="command-row">
+                    <span class="cmd-number">3</span>
+                    <div class="command-text" data-cmd="git clone https://github.com/Manisso/fsociety.git">git clone https://github.com/Manisso/fsociety.git</div>
+                    <button class="copy-btn" data-cmd="git clone https://github.com/Manisso/fsociety.git"><i>📋</i> COPY</button>
+                </div>
+                <div class="cmd-use">
+                    <span class="label">use</span>
+                    <span class="desc-text">Clones the fsociety repository from GitHub (Manisso).</span>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="command-card">
+                <div class="command-row">
+                    <span class="cmd-number">4</span>
+                    <div class="command-text" data-cmd="cd fsociety">cd fsociety</div>
+                    <button class="copy-btn" data-cmd="cd fsociety"><i>📋</i> COPY</button>
+                </div>
+                <div class="cmd-use">
+                    <span class="label">use</span>
+                    <span class="desc-text">Changes directory into the cloned fsociety folder.</span>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="command-card">
+                <div class="command-row">
+                    <span class="cmd-number">5</span>
+                    <div class="command-text" data-cmd="bash install.sh">bash install.sh</div>
+                    <button class="copy-btn" data-cmd="bash install.sh"><i>📋</i> COPY</button>
+                </div>
+                <div class="cmd-use">
+                    <span class="label">use</span>
+                    <span class="desc-text">Runs the installation script to set up fsociety.</span>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="command-card">
+                <div class="command-row">
+                    <span class="cmd-number">6</span>
+                    <div class="command-text" data-cmd="echo 'python2 $HOME/fsociety/fsociety.py' > $PREFIX/bin/fsociety && chmod +x $PREFIX/bin/fsociety">echo 'python2 $HOME/fsociety/fsociety.py' &gt; $PREFIX/bin/fsociety &amp;&amp; chmod +x $PREFIX/bin/fsociety</div>
+                    <button class="copy-btn" data-cmd="echo 'python2 $HOME/fsociety/fsociety.py' > $PREFIX/bin/fsociety && chmod +x $PREFIX/bin/fsociety"><i>📋</i> COPY</button>
+                </div>
+                <div class="cmd-use">
+                    <span class="label">use</span>
+                    <span class="desc-text">Creates a global command 'fsociety' that runs the tool from anywhere.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            🛡️ <span>USMAN &amp; HAMAD DEVELOPER</span> · premium command interface · copy with confidence
+        </div>
+    </div>
+
+    <!-- ====== TOAST ====== -->
+    <div id="toastMsg" class="toast-msg">✅ Copied!</div>
+
+    <!-- ====== WELCOME POPUP ====== -->
+    <div id="welcomeOverlay" class="overlay-popup">
+        <div class="popup-card">
+            <div id="closeCrossBtn" class="close-cross">✕</div>
+            <span class="popup-icon">🤖⚡</span>
+            <h2>WELCOME</h2>
+            <div class="popup-message">
+                <strong style="color:#c4b5d4;">USMAN &amp; HAMAD DEVELOPER</strong> — official fsociety command pack.<br /><br />
+
+                <span class="tool-label">🤖 fsociety Setup</span>
+                <ul>
+                    <li><strong>pkg update &amp;&amp; upgrade -y</strong> → refresh &amp; upgrade all packages</li>
+                    <li><strong>pkg install git python2 -y</strong> → install Git &amp; Python2</li>
+                    <li><strong>git clone ...</strong> → clone fsociety repo</li>
+                    <li><strong>cd fsociety</strong> → enter the fsociety directory</li>
+                    <li><strong>bash install.sh</strong> → run the installation script</li>
+                    <li><strong>echo ... &gt; $PREFIX/bin/fsociety</strong> → create global command</li>
+                </ul>
+
+                <div style="margin-top:0.9rem;font-size:0.82rem;color:#4b4b66;text-align:center;border-top:1px solid rgba(255,255,255,0.02);padding-top:0.8rem;">
+                    ⚠️ Use responsibly for authorized security research &amp; educational purposes.
+                </div>
+            </div>
+            <div class="official-badge">✦ USMAN &amp; HAMAD OFFICIAL ✦</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ====== POPUP: cross appears after 5 seconds ======
+            const overlay = document.getElementById('welcomeOverlay');
+            const closeCross = document.getElementById('closeCrossBtn');
+            let crossTimeout;
+
+            function showCross() {
+                if (closeCross) closeCross.classList.add('show-close');
+            }
+
+            crossTimeout = setTimeout(showCross, 5000);
+
+            function closePopup() {
+                if (overlay) {
+                    overlay.classList.add('hidden');
+                    setTimeout(() => {
+                        overlay.style.display = 'none';
+                        overlay.remove();
+                    }, 400);
+                }
+                if (crossTimeout) clearTimeout(crossTimeout);
+            }
+
+            if (closeCross) {
+                closeCross.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    closePopup();
+                });
+            }
+
+            if (overlay) {
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === overlay && closeCross && closeCross.classList.contains('show-close')) {
+                        closePopup();
+                    }
+                });
+            }
+
+            // ====== COPY FUNCTIONALITY ======
+            const toast = document.getElementById('toastMsg');
+            let toastTimer;
+
+            function showToast(msg) {
+                if (toastTimer) clearTimeout(toastTimer);
+                toast.textContent = msg || '✅ Copied!';
+                toast.classList.add('show');
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            }
+
+            async function copyCommand(text, btn) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast(`📋 Copied: ${text.substring(0, 40)}${text.length > 40 ? '…' : ''}`);
+                    if (btn) {
+                        const orig = btn.innerHTML;
+                        btn.innerHTML = '<i>✓</i> COPIED!';
+                        btn.classList.add('copied');
+                        setTimeout(() => {
+                            btn.innerHTML = orig;
+                            btn.classList.remove('copied');
+                        }, 1000);
+                    }
+                } catch (_) {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast(`📋 Copied: ${text.substring(0, 40)}…`);
+                    if (btn) {
+                        const orig = btn.innerHTML;
+                        btn.innerHTML = '<i>✓</i> COPIED!';
+                        btn.classList.add('copied');
+                        setTimeout(() => {
+                            btn.innerHTML = orig;
+                            btn.classList.remove('copied');
+                        }, 1000);
+                    }
+                }
+            }
+
+            // --- copy buttons ---
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const cmd = this.getAttribute('data-cmd');
+                    if (cmd) copyCommand(cmd, this);
+                });
+            });
+
+            // --- click on command-text to copy ---
+            document.querySelectorAll('.command-text').forEach(el => {
+                el.addEventListener('click', function() {
+                    const cmd = this.getAttribute('data-cmd') || this.textContent.trim();
+                    const card = this.closest('.command-card');
+                    const btn = card ? card.querySelector('.copy-btn') : null;
+                    copyCommand(cmd, btn);
+                });
+                el.title = 'Click to copy';
+            });
+
+            console.log('USMAN & HAMAD · fsociety Command Hub ready');
+        })();
+    </script>
+</body>
+</html>
